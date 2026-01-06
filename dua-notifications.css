@@ -1,0 +1,260 @@
+/**
+ * تصميم إشعارات الأدعية للميت
+ * Dua Notifications Styling
+ */
+
+.dua-notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    pointer-events: none;
+    transform: translateX(120%);
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.dua-notification-container.show {
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+.dua-notification-card {
+    background: linear-gradient(135deg,
+            rgba(255, 182, 193, 0.95) 0%,
+            rgba(255, 218, 224, 0.95) 100%);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow:
+        0 8px 32px rgba(255, 105, 135, 0.3),
+        0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    min-width: 320px;
+    max-width: 400px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: gentle-pulse 3s ease-in-out infinite;
+}
+
+.dua-notification-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 40px rgba(255, 105, 135, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes gentle-pulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 8px 32px rgba(255, 105, 135, 0.3),
+            0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    50% {
+        box-shadow:
+            0 8px 32px rgba(255, 105, 135, 0.5),
+            0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+}
+
+.dua-notification-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dua-icon {
+    font-size: 24px;
+    animation: gentle-sway 2s ease-in-out infinite;
+}
+
+@keyframes gentle-sway {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+.dua-title {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 600;
+    color: #8B4789;
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+}
+
+.dua-close-btn {
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: #8B4789;
+    transition: all 0.2s ease;
+    line-height: 1;
+    padding: 0;
+}
+
+.dua-close-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: rotate(90deg);
+}
+
+.dua-notification-body {
+    margin-bottom: 15px;
+}
+
+.dua-text-arabic {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #5D3A5C;
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+    text-align: center;
+    margin: 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.dua-notification-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dua-counter {
+    font-size: 12px;
+    color: #8B4789;
+    font-family: 'Amiri', 'Traditional Arabic', serif;
+    opacity: 0.8;
+}
+
+/* تأثيرات إضافية للأجهزة المحمولة */
+@media (max-width: 768px) {
+    .dua-notification-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+
+    .dua-notification-card {
+        min-width: auto;
+        max-width: 100%;
+    }
+
+    .dua-text-arabic {
+        font-size: 16px;
+    }
+}
+
+/* تأثير الظهور للمرة الأولى */
+@keyframes slide-in-bounce {
+    0% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    60% {
+        transform: translateX(-10px);
+        opacity: 1;
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.dua-notification-container.show .dua-notification-card {
+    animation: slide-in-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* تأثير التوهج الخفيف */
+.dua-notification-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg,
+            rgba(255, 182, 193, 0.5),
+            rgba(255, 218, 224, 0.5));
+    border-radius: 18px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.dua-notification-card:hover::before {
+    opacity: 1;
+}
+
+/* وضع الوضع الداكن */
+@media (prefers-color-scheme: dark) {
+    .dua-notification-card {
+        background: linear-gradient(135deg,
+                rgba(139, 71, 137, 0.95) 0%,
+                rgba(186, 85, 211, 0.95) 100%);
+    }
+
+    .dua-text-arabic {
+        color: #FFE4E1;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .dua-title,
+    .dua-close-btn,
+    .dua-counter {
+        color: #FFE4E1;
+    }
+}
+
+/* تحسينات لإمكانية الوصول */
+.dua-notification-card:focus-within {
+    outline: 2px solid #8B4789;
+    outline-offset: 2px;
+}
+
+/* تأثير النبض الخفيف للأيقونة */
+@keyframes icon-glow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 2px rgba(255, 182, 193, 0.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.8));
+    }
+}
+
+.dua-icon {
+    animation: gentle-sway 2s ease-in-out infinite,
+        icon-glow 3s ease-in-out infinite;
+}

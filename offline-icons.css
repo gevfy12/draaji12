@@ -1,0 +1,187 @@
+/* ========================================
+   OFFLINE SVG ICONS STYLES
+   ======================================== */
+
+/* أنماط الأيقونات المحلية SVG */
+.offline-svg-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+    transition: all var(--transition-base);
+}
+
+/* تأثيرات hover للأيقونات */
+button:hover .offline-svg-icon,
+.icon-btn:hover .offline-svg-icon {
+    transform: scale(1.1);
+}
+
+/* الأيقونات في الأزرار */
+.icon-btn .offline-svg-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* الأيقونات الكبيرة */
+.large-icon .offline-svg-icon {
+    width: 32px;
+    height: 32px;
+}
+
+/* الأيقونات الصغيرة */
+.small-icon .offline-svg-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* تلوين الأيقونات حسب السياق */
+.offline-svg-icon.primary {
+    filter: brightness(0) saturate(100%) invert(23%) sepia(89%) saturate(2613%) hue-rotate(323deg) brightness(88%) contrast(94%);
+}
+
+.offline-svg-icon.white {
+    filter: brightness(0) invert(1);
+}
+
+.offline-svg-icon.dark {
+    filter: brightness(0);
+}
+
+/* إخفاء الأيقونات الأصلية عند استخدام SVG */
+.material-symbols-rounded:has(+ .offline-svg-icon) {
+    display: none !important;
+}
+
+/* تحسين الأداء */
+.offline-svg-icon {
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* الأيقونات في الثيم الداكن */
+[data-theme="dark"] .offline-svg-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* الأيقونات الملونة في الثيم الداكن */
+[data-theme="dark"] .offline-svg-icon.primary {
+    filter: brightness(0) saturate(100%) invert(50%) sepia(89%) saturate(2613%) hue-rotate(323deg) brightness(88%) contrast(94%);
+}
+
+/* الأيقونات في الأزرار الأساسية */
+.primary-btn .offline-svg-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* الأيقونات في الأزرار الثانوية */
+.secondary-btn .offline-svg-icon {
+    filter: brightness(0) saturate(100%) invert(23%) sepia(89%) saturate(2613%) hue-rotate(323deg) brightness(88%) contrast(94%);
+}
+
+/* الأيقونات في الـ Navigation */
+.nav-pill .offline-svg-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-pill.active .offline-svg-icon {
+    filter: brightness(0) saturate(100%) invert(23%) sepia(89%) saturate(2613%) hue-rotate(323deg) brightness(88%) contrast(94%);
+}
+
+/* الأيقونات في الـ Header */
+.header-actions .offline-svg-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* الأيقونات في القوائم */
+.menu-item .offline-svg-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 12px;
+}
+
+/* الأيقونات في البطاقات */
+.card-icon .offline-svg-icon {
+    width: 48px;
+    height: 48px;
+}
+
+/* تأثير التحميل */
+.offline-svg-icon.loading {
+    animation: iconPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* تأثير الدوران */
+.offline-svg-icon.rotating {
+    animation: iconRotate 1s linear infinite;
+}
+
+@keyframes iconRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* الأيقونات في حالة التعطيل */
+button:disabled .offline-svg-icon,
+.icon-btn:disabled .offline-svg-icon {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+/* الأيقونات في الإشعارات */
+.notification .offline-svg-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* الأيقونات في مشغل الصوت */
+.audio-player .offline-svg-icon {
+    width: 28px;
+    height: 28px;
+}
+
+/* تحسين الوضوح على الشاشات عالية الدقة */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+    .offline-svg-icon {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* الأيقونات على الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .offline-svg-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .icon-btn .offline-svg-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .large-icon .offline-svg-icon {
+        width: 28px;
+        height: 28px;
+    }
+}

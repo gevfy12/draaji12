@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار Netlify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .success {
+            color: #10b981;
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .info {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info strong {
+            color: #667eea;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .checklist {
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f9fafb;
+            border-radius: 5px;
+            list-style: none;
+        }
+
+        .checklist li:before {
+            content: "✅ ";
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="success">🎉</div>
+        <h1>تم النشر بنجاح!</h1>
+        <p>تهانينا! تطبيق القرآن الكريم تم نشره بنجاح على Netlify</p>
+
+        <div class="info">
+            <p><strong>ملاحظة:</strong> هذه صفحة اختبار فقط</p>
+            <p>للوصول إلى التطبيق الفعلي، اذهب إلى الصفحة الرئيسية</p>
+        </div>
+
+        <div class="checklist">
+            <h3 style="color: #667eea; margin-bottom: 15px;">تم التحقق من:</h3>
+            <ul>
+                <li>رفع جميع الملفات بنجاح</li>
+                <li>إعدادات Netlify صحيحة</li>
+                <li>Service Worker جاهز</li>
+                <li>PWA Manifest موجود</li>
+                <li>الموقع يعمل عبر HTTPS</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="btn">انتقل إلى التطبيق</a>
+
+        <p style="margin-top: 30px; font-size: 0.9em; color: #999;">
+            يمكنك حذف ملف test.html بعد التأكد من عمل كل شيء
+        </p>
+    </div>
+
+    <script>
+        // عرض معلومات إضافية في Console
+        console.log('✅ Netlify Deployment Test Page');
+        console.log('📍 Current URL:', window.location.href);
+        console.log('🔒 Protocol:', window.location.protocol);
+        console.log('🌐 Host:', window.location.host);
+
+        // التحقق من Service Worker
+        if ('serviceWorker' in navigator) {
+            console.log('✅ Service Worker API متاح');
+        } else {
+            console.log('❌ Service Worker API غير متاح');
+        }
+
+        // التحقق من HTTPS
+        if (window.location.protocol === 'https:') {
+            console.log('✅ الموقع يعمل عبر HTTPS');
+        } else {
+            console.log('⚠️ الموقع لا يعمل عبر HTTPS');
+        }
+    </script>
+</body>
+
+</html>

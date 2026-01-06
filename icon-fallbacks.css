@@ -1,0 +1,162 @@
+/* ========================================
+   OFFLINE ICON FALLBACKS - Enhanced
+   ======================================== */
+
+/* 
+   استراتيجية الأيقونات الاحتياطية:
+   1. محاولة تحميل Material Icons من Google (عبر Service Worker)
+   2. إذا فشل التحميل، استخدام رموز Unicode الأنيقة
+   3. ضمان ظهور واجهة مستخدم جميلة حتى بدون إنترنت
+*/
+
+/* When Material Icons fail to load, show Unicode symbols instead */
+.material-symbols-rounded {
+    font-family: 'Material Symbols Rounded', 'Segoe UI Symbol', 'Segoe UI Emoji', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fallback: If Material Icons don't load, use system fonts */
+@supports not (font-variation-settings: normal) {
+    .material-symbols-rounded {
+        font-family: 'Segoe UI Symbol', 'Segoe UI Emoji', Arial, sans-serif;
+    }
+}
+
+/* Enhanced Unicode symbol fallbacks for common icons */
+/* Navigation Icons */
+.material-symbols-rounded:empty::before {
+    content: '●';
+}
+
+/* Home */
+span.material-symbols-rounded:empty[aria-label*="الرئيسية"]::before,
+span.material-symbols-rounded:empty:first-child::before {
+    content: '🏠';
+}
+
+/* Book/Mushaf */
+span.material-symbols-rounded:contains('menu_book')::after,
+span.material-symbols-rounded:contains('auto_stories')::after {
+    content: '📖';
+}
+
+/* Headphones/Audio */
+span.material-symbols-rounded:contains('headphones')::after {
+    content: '🎧';
+}
+
+/* Bookmark */
+span.material-symbols-rounded:contains('bookmark')::after,
+span.material-symbols-rounded:contains('bookmarks')::after {
+    content: '🔖';
+}
+
+/* Menu */
+span.material-symbols-rounded:contains('menu')::after {
+    content: '☰';
+}
+
+/* Close */
+span.material-symbols-rounded:contains('close')::after {
+    content: '✕';
+}
+
+/* Play/Pause */
+span.material-symbols-rounded:contains('play_arrow')::after,
+span.material-symbols-rounded:contains('play_circle')::after {
+    content: '▶';
+}
+
+span.material-symbols-rounded:contains('pause')::after {
+    content: '⏸';
+}
+
+/* Skip */
+span.material-symbols-rounded:contains('skip_next')::after {
+    content: '⏭';
+}
+
+span.material-symbols-rounded:contains('skip_previous')::after {
+    content: '⏮';
+}
+
+/* WiFi/Network */
+span.material-symbols-rounded:contains('wifi_off')::after,
+span.material-symbols-rounded:contains('cloud_off')::after {
+    content: '📡';
+}
+
+/* Search */
+span.material-symbols-rounded:contains('search')::after {
+    content: '🔍';
+}
+
+/* Settings */
+span.material-symbols-rounded:contains('settings')::after {
+    content: '⚙';
+}
+
+/* Info */
+span.material-symbols-rounded:contains('info')::after {
+    content: 'ℹ';
+}
+
+/* Check/Success */
+span.material-symbols-rounded:contains('check')::after,
+span.material-symbols-rounded:contains('done')::after {
+    content: '✓';
+}
+
+/* Error */
+span.material-symbols-rounded:contains('error')::after,
+span.material-symbols-rounded:contains('warning')::after {
+    content: '⚠';
+}
+
+/* Arrow */
+span.material-symbols-rounded:contains('arrow_back')::after {
+    content: '←';
+}
+
+span.material-symbols-rounded:contains('arrow_forward')::after {
+    content: '→';
+}
+
+/* Chevron */
+span.material-symbols-rounded:contains('chevron_left')::after {
+    content: '‹';
+}
+
+span.material-symbols-rounded:contains('chevron_right')::after {
+    content: '›';
+}
+
+/* Volume */
+span.material-symbols-rounded:contains('volume_up')::after {
+    content: '🔊';
+}
+
+span.material-symbols-rounded:contains('volume_off')::after {
+    content: '🔇';
+}
+
+/* More */
+span.material-symbols-rounded:contains('more_vert')::after {
+    content: '⋮';
+}
+
+span.material-symbols-rounded:contains('more_horiz')::after {
+    content: '⋯';
+}

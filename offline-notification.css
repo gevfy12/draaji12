@@ -1,0 +1,126 @@
+/* ========================================
+   OFFLINE NOTIFICATION STYLES
+   ======================================== */
+
+.offline-notification {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.offline-notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.offline-notification-content {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 10px 40px rgba(238, 90, 111, 0.4),
+        0 4px 12px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 400px;
+    max-width: 500px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@media (max-width: 640px) {
+    .offline-notification-content {
+        min-width: 90vw;
+        max-width: 90vw;
+        padding: var(--space-4);
+    }
+}
+
+.offline-icon {
+    background: rgba(255, 255, 255, 0.2);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.offline-icon .material-symbols-rounded {
+    font-size: 32px;
+    color: white;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.offline-text {
+    flex: 1;
+}
+
+.offline-text h3 {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin: 0 0 var(--space-1) 0;
+    color: white;
+}
+
+.offline-text p {
+    font-size: var(--text-sm);
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.5;
+}
+
+.offline-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.offline-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.offline-close .material-symbols-rounded {
+    font-size: 20px;
+    color: white;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}

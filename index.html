@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffe6f0">
+    <meta name="description" content="تطبيق القرآن الكريم - قراءة، استماع، حفظ، وتفسير القرآن الكريم بالرسم العثماني">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+
+    <title>القرآن الكريم - تطبيق شامل للقراءة والحفظ والاستماع</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@300;400;600;700;900&family=Scheherazade+New:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="memorization-styles.css">
+    <link rel="stylesheet" href="offline-notification.css">
+    <link rel="stylesheet" href="icon-fallbacks.css">
+    <link rel="stylesheet" href="offline-icons.css">
+    <link rel="stylesheet" href="dua-notifications.css">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Icons - App Icon -->
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="favicon.jpg?v=3">
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="icon-192.jpg?v=3">
+    <link rel="icon" type="image/jpeg" sizes="512x512" href="icon-512.jpg?v=3">
+    <link rel="shortcut icon" type="image/jpeg" href="favicon.jpg?v=3">
+    <link rel="apple-touch-icon" href="icon-512.jpg?v=3">
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen active">
+        <div class="splash-frame"></div>
+        <div class="splash-content">
+            <!-- Content removed -->
+        </div>
+        <!-- Decorative Corners -->
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+
+    </div>
+
+    <!-- Dedication Screen -->
+    <div id="dedicationScreen" class="dedication-screen">
+        <div class="dedication-content">
+            <p class="dedication-intro">إهداء في ثواب المغفور لها بإذن الله</p>
+            <h1 class="dedication-name">نجاح سعد الدين دراجي</h1>
+            <p class="dedication-dua">اللهم اغفر لها وارحمها</p>
+        </div>
+    </div>
+    <!-- Main App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-right-group">
+                <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"
+                    onclick="if(window.app) window.app.toggleDrawer()">
+                    <span class="material-symbols-rounded">menu</span>
+                </button>
+                <nav class="top-nav-menu">
+                    <button class="nav-pill active icon-only-pill" onclick="app.switchView('home')" data-view="home"
+                        aria-label="الرئيسية">
+                        <span class="material-symbols-rounded">home</span>
+                    </button>
+                </nav>
+            </div>
+
+            <h1 class="header-title" id="headerTitle">القرآن الكريم</h1>
+            <div class="header-actions">
+                <button class="icon-btn" id="searchBtn" aria-label="بحث"
+                    onclick="if(window.app) window.app.openSearchModal()">
+                    <span class="material-symbols-rounded">search</span>
+                </button>
+                <button class="icon-btn" id="bookmarkBtn" aria-label="العلامات المرجعية"
+                    onclick="if(window.app) window.app.switchView('bookmarks')">
+                    <span class="material-symbols-rounded">bookmarks</span>
+                </button>
+                <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات"
+                    onclick="if(window.app) window.app.openSettingsModal()">
+                    <span class="material-symbols-rounded">settings</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Drawer -->
+        <nav class="nav-drawer" id="navDrawer">
+            <div class="nav-header">
+                <div class="nav-logo">
+                    <span class="material-symbols-rounded">menu_book</span>
+                </div>
+                <h2>القرآن الكريم</h2>
+                <button class="icon-btn close-drawer" id="closeDrawer">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-view="home">
+                    <span class="material-symbols-rounded">home</span>
+                    <span>الرئيسية</span>
+                </li>
+                <li class="nav-item" data-view="mushaf">
+                    <span class="material-symbols-rounded">auto_stories</span>
+                    <span>المصحف</span>
+                </li>
+                <li class="nav-item" data-view="surahs">
+                    <span class="material-symbols-rounded">list</span>
+                    <span>فهرس السور</span>
+                </li>
+                <li class="nav-item" data-view="juz">
+                    <span class="material-symbols-rounded">view_module</span>
+                    <span>الأجزاء</span>
+                </li>
+                <li class="nav-item" data-view="audio">
+                    <span class="material-symbols-rounded">headphones</span>
+                    <span>التلاوات الصوتية</span>
+                </li>
+                <li class="nav-item" data-view="bookmarks">
+                    <span class="material-symbols-rounded">bookmarks</span>
+                    <span>العلامات المرجعية</span>
+                </li>
+                <li class="nav-item" data-view="memorization">
+                    <span class="material-symbols-rounded">psychology</span>
+                    <span>الحفظ والمراجعة</span>
+                </li>
+                <li class="nav-item" data-view="tafsir">
+                    <span class="material-symbols-rounded">description</span>
+                    <span>التفسير</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Home View -->
+            <div class="view active" id="homeView">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h2 class="hero-title">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</h2>
+                        <p class="hero-subtitle">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</p>
+                    </div>
+                </div>
+
+                <!-- Premium Mushaf Entry Button -->
+                <div class="mushaf-entry-section">
+                    <div class="mushaf-entry-card" onclick="app.switchView('mushaf')">
+                        <div class="mushaf-card-bg"></div>
+                        <div class="mushaf-card-content">
+                            <div class="mushaf-card-icon">
+                                <span class="material-symbols-rounded">menu_book</span>
+                            </div>
+                            <div class="mushaf-card-text">
+                                <h3>تصفح المصحف</h3>
+                                <p>القراءة بالرسم العثماني</p>
+                            </div>
+                            <div class="mushaf-card-action">
+                                <span>اقرأ الآن</span>
+                                <span class="material-symbols-rounded">arrow_back</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="action-card" data-action="continue-reading">
+                        <div class="action-icon">
+                            <span class="material-symbols-rounded">bookmark</span>
+                        </div>
+                        <div class="action-content">
+                            <h3>متابعة القراءة</h3>
+                            <p id="lastReadInfo">ابدأ القراءة من حيث توقفت</p>
+                        </div>
+                        <span class="material-symbols-rounded action-arrow">arrow_back</span>
+                    </div>
+
+                    <div class="action-card" data-action="daily-wird">
+                        <div class="action-icon">
+                            <span class="material-symbols-rounded">today</span>
+                        </div>
+                        <div class="action-content">
+                            <h3>الورد اليومي</h3>
+                            <p>تابع ختمتك اليومية</p>
+                        </div>
+                        <span class="material-symbols-rounded action-arrow">arrow_back</span>
+                    </div>
+
+                    <div class="action-card" data-action="listen">
+                        <div class="action-icon">
+                            <span class="material-symbols-rounded">headphones</span>
+                        </div>
+                        <div class="action-content">
+                            <h3>الاستماع</h3>
+                            <p>استمع للقرآن الكريم</p>
+                        </div>
+                        <span class="material-symbols-rounded action-arrow">arrow_back</span>
+                    </div>
+                </div>
+
+                <section class="content-section">
+                    <div class="section-header">
+                        <h3>الأذكار والأدعية</h3>
+                    </div>
+                    <div class="athkar-grid">
+                        <div class="athkar-card morning" onclick="app.openAthkar('morning')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">wb_sunny</span>
+                            </div>
+                            <h4>أذكار الصباح</h4>
+                            <p>حصن المسلم في الصباح</p>
+                        </div>
+
+                        <div class="athkar-card evening" onclick="app.openAthkar('evening')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">dark_mode</span>
+                            </div>
+                            <h4>أذكار المساء</h4>
+                            <p>حصن المسلم في المساء</p>
+                        </div>
+
+                        <div class="athkar-card travel" onclick="app.openAthkar('travel')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">commute</span>
+                            </div>
+                            <h4>دعاء السفر</h4>
+                            <p>أدعية السفر والترحال</p>
+                        </div>
+
+                        <div class="athkar-card dua" onclick="app.openAthkar('beautiful')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">volunteer_activism</span>
+                            </div>
+                            <h4>أدعية جميلة</h4>
+                            <p>مختارات من الأدعية</p>
+                        </div>
+
+                        <div class="athkar-card prayer" onclick="app.openAthkar('prayer')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">mosque</span>
+                            </div>
+                            <h4>أذكار الصلاة</h4>
+                            <p>بعد الصلوات المفروضة</p>
+                        </div>
+
+                        <div class="athkar-card sleep" onclick="app.openAthkar('sleep')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">bedtime</span>
+                            </div>
+                            <h4>أذكار النوم</h4>
+                            <p>حصن المسلم قبل النوم</p>
+                        </div>
+
+                        <div class="athkar-card quranic" onclick="app.openAthkar('quranic')">
+                            <div class="athkar-icon">
+                                <span class="material-symbols-rounded">menu_book</span>
+                            </div>
+                            <h4>أدعية قرآنية</h4>
+                            <p>جوامع الدعاء من المصحف</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <div class="section-header">
+                        <h3>إحصائيات القراءة</h3>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="material-symbols-rounded stat-icon">auto_stories</span>
+                            <div class="stat-value" id="pagesRead">0</div>
+                            <div class="stat-label">صفحة مقروءة</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="material-symbols-rounded stat-icon">schedule</span>
+                            <div class="stat-value" id="readingTime">0</div>
+                            <div class="stat-label">دقيقة قراءة</div>
+                        </div>
+                        <div class="stat-card">
+                            <span class="material-symbols-rounded stat-icon">check_circle</span>
+                            <div class="stat-value" id="completedKhatm">0</div>
+                            <div class="stat-label">ختمة مكتملة</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Mushaf View -->
+            <div class="view" id="mushafView">
+                <div class="mushaf-container">
+                    <!-- Surah Info Header -->
+                    <div class="surah-info-header">
+                        <div class="surah-details">
+                            <div class="surah-name-display" id="currentSurahName">الفاتحة</div>
+                            <div class="surah-meta-display">
+                                <span id="currentSurahType">مكية</span>
+                                <span class="separator">•</span>
+                                <span id="currentJuzNumber">الجزء 1</span>
+                                <span class="separator">•</span>
+                                <span id="currentSurahVerses">7 آيات</span>
+                            </div>
+                        </div>
+                        <button class="icon-btn" id="surahInfoBtn" title="معلومات السورة">
+                            <span class="material-symbols-rounded">info</span>
+                        </button>
+                    </div>
+
+                    <!-- Reading Progress Bar -->
+                    <div class="reading-progress-container">
+                        <div class="progress-labels">
+                            <span class="progress-label">التقدم في المصحف</span>
+                            <span class="progress-percentage" id="readingPercentage">0.17%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="progressBarFill" style="width: 0.17%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Controls -->
+                    <!-- Compact Mushaf Toolbar -->
+                    <div class="mushaf-toolbar-compact">
+                        <!-- Navigation Group -->
+                        <div class="toolbar-group nav-group">
+                            <button class="icon-btn-sm" id="prevPage" title="السابق">
+                                <span class="material-symbols-rounded">chevron_right</span>
+                            </button>
+                            <div class="page-counter">
+                                <span id="currentPage">1</span>
+                                <span class="divider">/</span>
+                                <span id="totalPages">604</span>
+                            </div>
+                            <button class="icon-btn-sm" id="nextPage" title="التالي">
+                                <span class="material-symbols-rounded">chevron_left</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Actions Group -->
+                        <div class="toolbar-group actions-group">
+                            <button class="icon-btn-sm" id="zoomOutBtn" title="تصغير" onclick="app.zoomMushaf(false)">
+                                <span class="material-symbols-rounded">zoom_out</span>
+                            </button>
+                            <button class="icon-btn-sm" id="zoomInBtn" title="تكبير" onclick="app.zoomMushaf(true)">
+                                <span class="material-symbols-rounded">zoom_in</span>
+                            </button>
+                            <div class="separator-vertical"></div>
+                            <button class="icon-btn-sm" id="searchPageBtn" title="بحث برقم الصفحة">
+                                <span class="material-symbols-rounded">find_in_page</span>
+                            </button>
+                            <button class="icon-btn-sm" id="jumpToSurahBtn" title="قائمة السور">
+                                <span class="material-symbols-rounded">list</span>
+                            </button>
+                            <button class="icon-btn-sm" id="jumpToJuzBtn" title="قائمة الأجزاء">
+                                <span class="material-symbols-rounded">view_module</span>
+                            </button>
+                            <button class="icon-btn-sm" id="jumpToPageBtn" title="فهرس الصفحات">
+                                <span class="material-symbols-rounded">grid_view</span>
+                            </button>
+                            <div class="separator-vertical"></div>
+                            <button class="icon-btn-sm" id="sharePageBtn" title="مشاركة الصفحة">
+                                <span class="material-symbols-rounded">share</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mushaf Page Display -->
+                    <div class="mushaf-page" id="mushafPage">
+                        <!-- Quran page content will be loaded here -->
+                    </div>
+
+                    <!-- Advanced Filters & Tools -->
+                    <div class="mushaf-footer">
+                        <button class="filter-btn" id="playAudio" title="تشغيل الصوت">
+                            <span class="material-symbols-rounded">play_circle</span>
+                            <span class="filter-label">صوت</span>
+                        </button>
+                        <button class="filter-btn" id="addBookmarkBtn" title="إضافة علامة">
+                            <span class="material-symbols-rounded">bookmark_add</span>
+                            <span class="filter-label">علامة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Surahs List View -->
+            <div class="view" id="surahsView">
+                <div class="search-bar">
+                    <span class="material-symbols-rounded">search</span>
+                    <input type="text" id="surahSearch" placeholder="ابحث عن سورة...">
+                </div>
+                <div class="surahs-list" id="surahsList">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- Juz View -->
+            <div class="view" id="juzView">
+                <div class="juz-grid" id="juzGrid">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+
+            <!-- Audio View -->
+            <div class="view" id="audioView">
+                <div class="reciters-section">
+                    <h3>اختر القارئ</h3>
+                    <div class="reciters-grid" id="recitersGrid">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookmarks View -->
+            <div class="view" id="bookmarksView">
+                <div class="bookmarks-list" id="bookmarksList">
+                    <div class="empty-state">
+                        <span class="material-symbols-rounded">bookmarks</span>
+                        <h3>لا توجد علامات مرجعية</h3>
+                        <p>ابدأ بإضافة علامات مرجعية لآياتك المفضلة</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memorization View -->
+            <div class="view" id="memorizationView">
+                <div class="memorization-container">
+                    <h2>وضع الحفظ والمراجعة</h2>
+                    <div class="memorization-options">
+                        <div class="option-card">
+                            <h3>حفظ جديد</h3>
+                            <p>ابدأ بحفظ سورة أو آيات جديدة</p>
+                            <button class="primary-btn">ابدأ الحفظ</button>
+                        </div>
+                        <div class="option-card">
+                            <h3>مراجعة</h3>
+                            <p>راجع ما حفظته سابقاً</p>
+                            <button class="primary-btn">ابدأ المراجعة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tafsir View -->
+            <div class="view" id="tafsirView">
+                <div class="tafsir-container">
+                    <!-- Tafsir Header -->
+                    <div class="tafsir-header">
+                        <h2>التفسير الميسر</h2>
+                        <p class="tafsir-subtitle">تفسير موجز وميسر لمعاني القرآن الكريم</p>
+                    </div>
+
+                    <!-- Surah Selector -->
+                    <div class="tafsir-selectors">
+                        <div class="tafsir-selector-group">
+                            <label for="tafsirSurahSelect">اختر السورة:</label>
+                            <select id="tafsirSurahSelect" class="tafsir-dropdown">
+                                <!-- Will be populated by JS -->
+                            </select>
+                        </div>
+                        <button class="primary-btn" id="showTafsirBtn">
+                            <span class="material-symbols-rounded">menu_book</span>
+                            <span>عرض التفسير</span>
+                        </button>
+                    </div>
+
+                    <!-- Tafsir Display Mode Toggle -->
+                    <div class="tafsir-mode-toggle">
+                        <button class="mode-btn active" data-mode="image">
+                            <span class="material-symbols-rounded">image</span>
+                            <span>عرض الصورة</span>
+                        </button>
+                        <button class="mode-btn" data-mode="text">
+                            <span class="material-symbols-rounded">text_fields</span>
+                            <span>عرض النص</span>
+                        </button>
+                    </div>
+
+                    <!-- Tafsir Content -->
+                    <div class="tafsir-content" id="tafsirContent">
+                        <div class="empty-state">
+                            <span class="material-symbols-rounded">auto_stories</span>
+                            <h3>اختر سورة لعرض تفسيرها</h3>
+                            <p>اختر السورة من القائمة أعلاه</p>
+                        </div>
+                    </div>
+
+                    <!-- Tafsir Image Viewer -->
+                    <div class="tafsir-image-viewer" id="tafsirImageViewer" style="display: none;">
+                        <div class="tafsir-image-container">
+                            <img id="tafsirImage" alt="صفحة التفسير" />
+                        </div>
+                        <div class="tafsir-image-controls">
+                            <button class="control-btn" id="prevTafsirPage">
+                                <span class="material-symbols-rounded">chevron_right</span>
+                                <span>السابق</span>
+                            </button>
+                            <span class="page-indicator" id="tafsirPageIndicator">صفحة 1 من 1</span>
+                            <button class="control-btn" id="nextTafsirPage">
+                                <span>التالي</span>
+                                <span class="material-symbols-rounded">chevron_left</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Athkar View -->
+            <div class="view" id="athkarView">
+                <div class="view-header">
+                    <button class="icon-btn" onclick="app.switchView('home')" title="عودة">
+                        <span class="material-symbols-rounded">arrow_forward</span>
+                    </button>
+                    <h2 id="athkarTitle">الأذكار</h2>
+                    <div style="width: 40px;"></div> <!-- Spacer -->
+                </div>
+                <div class="athkar-content-container">
+                    <div class="athkar-list" id="athkarList">
+                        <!-- Content will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Advanced Audio Player -->
+        <div class="audio-player" id="audioPlayer">
+            <!-- Reciter Selector -->
+            <div class="reciter-selector">
+                <label for="reciterSelect">القارئ:</label>
+                <select id="reciterSelect" class="reciter-dropdown">
+                    <option value="husary">محمود خليل الحصري</option>
+                    <option value="minshawi">محمد صديق المنشاوي</option>
+                </select>
+            </div>
+
+            <!-- Player Info -->
+            <div class="player-info">
+                <div class="player-icon">
+                    <span class="material-symbols-rounded" id="playerIcon">graphic_eq</span>
+                </div>
+                <div class="player-text">
+                    <div class="player-title" id="playerTitle">اختر آية للتشغيل</div>
+                    <div class="player-subtitle" id="playerSubtitle">محمود خليل الحصري</div>
+                </div>
+                <button class="icon-btn player-close" id="closePlayer" title="إغلاق">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="player-controls">
+                <button class="icon-btn player-btn" id="prevAyah" title="الآية السابقة">
+                    <span class="material-symbols-rounded">skip_next</span>
+                </button>
+                <button class="icon-btn player-btn primary" id="playPause" title="تشغيل/إيقاف">
+                    <span class="material-symbols-rounded">play_arrow</span>
+                </button>
+                <button class="icon-btn player-btn" id="nextAyah" title="الآية التالية">
+                    <span class="material-symbols-rounded">skip_previous</span>
+                </button>
+                <button class="icon-btn player-btn" id="repeatBtn" data-mode="off" title="تكرار">
+                    <span class="material-symbols-rounded">repeat</span>
+                </button>
+                <button class="icon-btn player-btn" id="continueBtn" data-active="false" title="إكمال التلاوة تلقائياً">
+                    <span class="material-symbols-rounded">queue_play_next</span>
+                </button>
+                <button class="icon-btn player-btn" id="autoPlayBtn" data-active="false" title="تشغيل تلقائي">
+                    <span class="material-symbols-rounded">playlist_play</span>
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="player-progress">
+                <input type="range" id="progressBar" min="0" max="100" value="0">
+                <div class="progress-time">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="volume-control">
+                <span class="material-symbols-rounded">volume_up</span>
+                <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                <span id="volumeValue">80%</span>
+            </div>
+        </div>
+
+    </div>
+    <!-- End of App Container -->
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>الإعدادات</h2>
+                <button class="icon-btn close-modal" onclick="if(window.app) window.app.closeAllModals()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <h3>المظهر</h3>
+                    <div class="setting-item">
+                        <label>الوضع</label>
+                        <div class="theme-selector">
+                            <button class="theme-btn active" data-theme="light"
+                                onclick="if(window.app) window.app.changeTheme('light')">
+                                <span class="material-symbols-rounded">light_mode</span>
+                                نهاري
+                            </button>
+                            <button class="theme-btn" data-theme="dark"
+                                onclick="if(window.app) window.app.changeTheme('dark')">
+                                <span class="material-symbols-rounded">dark_mode</span>
+                                ليلي
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>حجم الخط</label>
+                        <input type="range" id="fontSizeSlider" min="14" max="32" value="20">
+                        <span id="fontSizeValue">20</span>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>القراءة</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showTajweed">
+                            <span>إظهار أحكام التجويد</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="showTranslation">
+                            <span>إظهار الترجمة</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>الصوتيات</h3>
+                    <div class="setting-item">
+                        <label>القارئ الافتراضي</label>
+                        <select id="defaultReciter">
+                            <option value="husary">الحصري</option>
+                            <option value="minshawi">المنشاوي</option>
+                            <option value="sudais">السديس</option>
+                            <option value="alafasy">العفاسي</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="autoPlay">
+                            <span>التشغيل التلقائي</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>التخزين</h3>
+                    <div class="setting-item">
+                        <button class="secondary-btn" id="clearCache"
+                            onclick="if(window.app) window.app.clearAllData()">مسح جميع البيانات</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal" id="searchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>البحث في القرآن</h2>
+                <button class="icon-btn close-modal" onclick="if(window.app) window.app.closeAllModals()">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="search-input-container">
+                    <span class="material-symbols-rounded">search</span>
+                    <input type="text" id="globalSearch" placeholder="ابحث عن كلمة أو آية...">
+                </div>
+                <div class="search-results" id="searchResults">
+                    <!-- Search results will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Mushaf View -->
+    <div class="mushaf-fullscreen" id="mushafFullscreen">
+        <div class="fullscreen-header">
+            <div class="fullscreen-page-info" id="fullscreenPageInfo">صفحة 1 / 604</div>
+            <button class="fullscreen-close" id="fullscreenClose" aria-label="إغلاق">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+        <div class="fullscreen-content" id="fullscreenContent">
+
+            <button class="fullscreen-nav prev" id="fullscreenPrev" aria-label="الصفحة السابقة">
+                <span class="material-symbols-rounded">arrow_forward</span>
+            </button>
+            <div class="fullscreen-page-container" id="fullscreenPageContainer">
+                <!-- Page image will be loaded here -->
+            </div>
+            <button class="fullscreen-nav next" id="fullscreenNext" aria-label="الصفحة التالية">
+                <span class="material-symbols-rounded">arrow_back</span>
+            </button>
+        </div>
+        <div class="fullscreen-footer">
+            <button class="icon-btn" id="fullscreenToggleTajweed" title="أحكام التجويد">
+                <span class="material-symbols-rounded">palette</span>
+            </button>
+            <button class="icon-btn" id="fullscreenPlayAudio" title="تشغيل الصوت">
+                <span class="material-symbols-rounded">play_circle</span>
+            </button>
+            <button class="icon-btn" id="fullscreenBookmark" title="إضافة علامة مرجعية">
+                <span class="material-symbols-rounded">bookmark_add</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Scripts -->
+    <script src="data/quran-data.js"></script>
+    <script src="data/quran-pages.js"></script>
+    <script src="data/quran-audio.js"></script>
+    <script src="data/tafsir/tafsir-part-1.js"></script>
+    <script src="data/quran-tafsir.js"></script>
+    <script src="data/tafsir-images.js"></script>
+    <script src="audio-player.js"></script>
+    <script src="app.js"></script>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => {
+                        console.log('✓ Service Worker مسجل بنجاح');
+
+                        // الانتظار حتى يصبح Service Worker نشطاً
+                        if (reg.active) {
+                            cacheQuranPages(reg.active);
+                        } else {
+                            reg.addEventListener('updatefound', () => {
+                                const newWorker = reg.installing;
+                                newWorker.addEventListener('statechange', () => {
+                                    if (newWorker.state === 'activated') {
+                                        cacheQuranPages(newWorker);
+                                    }
+                                });
+                            });
+                        }
+                    })
+                    .catch(err => console.log('✗ خطأ في Service Worker:', err));
+            });
+
+            // دالة لتخزين صور القرآن
+            function cacheQuranPages(serviceWorker) {
+                // إنشاء قائمة بجميع صور القرآن (من 004 إلى 604)
+                const pages = [];
+                for (let i = 4; i <= 604; i++) {
+                    const pageNum = String(i).padStart(3, '0');
+                    pages.push(`./pages/${pageNum}.jpg`);
+                }
+
+                // إرسال رسالة للـ Service Worker لبدء التخزين
+                serviceWorker.postMessage({
+                    type: 'CACHE_PAGES',
+                    pages: pages
+                });
+
+                console.log(`📦 بدء تخزين ${pages.length} صفحة من القرآن...`);
+            }
+
+            // استقبال رسائل من Service Worker
+            navigator.serviceWorker.addEventListener('message', (event) => {
+                if (event.data && event.data.type === 'CACHE_COMPLETE') {
+                    console.log(`✓ تم تخزين ${event.data.count} صفحة بنجاح - الصور متاحة الآن بدون إنترنت!`);
+                }
+            });
+        }
+    </script>
+
+    <!-- Offline Icons System -->
+    <script src="offline-icons.js"></script>
+
+    <!-- Dua Notifications System -->
+    <script src="dua-notifications.js"></script>
+</body>
+
+</html>

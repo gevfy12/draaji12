@@ -1,0 +1,18 @@
+{
+    "name": "quran-app",
+    "version": "3.0.0",
+    "description": "تطبيق القرآن الكريم - تطبيق شامل للقراءة والحفظ والاستماع",
+    "main": "index.html",
+    "scripts": {
+        "start": "echo 'Static site - no build needed'",
+        "build": "echo 'Static site - no build needed'"
+    },
+    "keywords": [
+        "quran",
+        "islamic",
+        "pwa",
+        "arabic"
+    ],
+    "author": "",
+    "license": "MIT"
+}
